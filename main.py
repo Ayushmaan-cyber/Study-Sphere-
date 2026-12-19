@@ -59,7 +59,7 @@ class SampleEvent(BaseModel):
 
 class Credentials(BaseModel):
     username: str = Field(min_length=3, max_length=32, pattern="^[A-Za-z0-9_.-]+$")
-    password: str = Field(min_length=8, max_length=128)
+    password: str = Field(min_length=8, max_length=72)
 
 class StudyData(BaseModel):
     sessions: list[dict] = Field(default_factory=list, max_length=2000)
@@ -69,11 +69,13 @@ class StudyData(BaseModel):
 @app.get("/api/health")
 def health():
     try:
-        with pg() as c:
-            c.execute("SELECT 1")
+        if DATABASE_URL:
+            with pg() as c:
+                c.execute("SELECT 1")
         with connect_analytics() as c:
             c.execute("SELECT 1")
-        return {"status": "ok", "service": "Study Sphere", "cloud_database": "connected"}
+        return {"status": "ok", "service": "Study Sphere",
+                "cloud_database": "connected" if DATABASE_URL else "not_configured"}
     except Exception:
         raise HTTPException(503, "Database unavailable")
 
