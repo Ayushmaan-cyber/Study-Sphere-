@@ -29,7 +29,7 @@ StudySphere is a 100% offline, privacy-first student productivity platform built
 ## How to Run Locally
 
 ### Windows Quick Start
-Run `start-server.ps1` from this folder. It starts the app at `http://localhost:8080` and opens the browser. Press `Ctrl+C` in the PowerShell window to stop it.
+After installing requirements once with `python -m pip install -r requirements.txt`, run `.` + '`start-local.ps1`' + ` to start FastAPI at `http://localhost:8000`. Press `Ctrl+C` in the PowerShell window to stop it.
 
 ### Option 1: Open Directly in Any Modern Browser
 Double-click `index.html` (or open it via **File → Open File** in Chrome, Edge, Firefox, or Safari). All scripts use standard `<script>` tags and inline SVGs, so everything runs directly via `file://` without a server.
