@@ -1,1 +1,18 @@
-{"name":"Study Sphere","short_name":"Study Sphere","start_url":"/","scope":"/","display":"standalone","background_color":"#0b1120","theme_color":"#10182d","description":"Your personal study planner and learning space","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "StudySphere — Student Study Management",
+  "short_name": "StudySphere",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#f1f5f9",
+  "description": "Plan study sessions, organize notes, track progress, and practice with quizzes.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
